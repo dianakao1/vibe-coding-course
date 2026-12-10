@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vibe coding practice</title>
+<meta name="claude:search" content="A game-style practice app for a beginner vibe coding course. Learners follow a winding path of short levels across four units, answering multiple choice, ordering, matching and fill-in-the-blank questions about building apps with Claude, Figma, Supabase, GitHub and Vercel. Earn XP, keep a daily streak, protect hearts or switch to relaxed mode, and see stars and a friendly mascot on a clean light layout.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning game: upbeat, calm motion, nothing timed
+   IDEA a trail map you walk one stop at a time, each stop a five-minute level
+   PICTURE the winding path of level buttons, unit bands in four colours, the mascot Byte cheering you on
+   COLOUR white ground, ink #1d1d1f, action blue #0055aa, success #155d27, error #a3000f, warm gold #f2b300 for XP and stars (non-text)
+   TYPE Atkinson Hyperlegible Next throughout, heavy weights for game numbers
+   LAYOUT phone first: sticky stats bar, single centred path column (max 520px), full-screen level view with check bar pinned to the bottom */
+:root{color-scheme:light;--bg:#fff;--ink:#1d1d1f;--soft:#48484a;--line:#d2d2d7;--card:#f5f5f7;--blue:#0055aa;--blued:#003f7f;--ok:#0f4d20;--okbg:#e3f3e6;--bad:#a3000f;--badbg:#fdecee;--gold:#f2b300;--focus:#0055aa}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 'Atkinson Hyperlegible Next',-apple-system,'Segoe UI',sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+h1,h2,h3{margin:0;line-height:1.15;letter-spacing:-.015em}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.bar{position:sticky;top:0;z-index:10;background:#fff;border-bottom:1px solid var(--line)}
+.bar .in{max-width:560px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 16px}
+.brand{font-weight:800;font-size:17px;display:flex;align-items:center;gap:8px}
+.stats{display:flex;gap:6px}
+.stat{display:flex;align-items:center;gap:6px;min-height:44px;padding:0 12px;border-radius:12px;background:var(--card);font-weight:800;font-size:16px;border:0}
+.stat svg{width:22px;height:22px;flex:none}
+.stat small{font-weight:600;color:var(--soft);font-size:13px}
+</style>
+<header class="bar" id="topbar">
+ <div class="in">
+  <div class="brand"><svg width="30" height="30" viewBox="0 0 64 64" aria-hidden="true"><use href="#byte"/></svg><span>Vibe practice</span></div>
+  <div class="stats">
+   <button class="stat" id="streakbtn" aria-label="Streak"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c1 4 5 6 5 11a5 5 0 01-10 0c0-2 1-3.5 2-4.5 0 2 1 3 2 3 0-3-1-6 1-9.5z" fill="#e8590c"/><path d="M12 13c.6 1.6 2 2.4 2 4a2 2 0 01-4 0c0-1 .6-1.8 1-2.3.2.8.6 1.1 1 1.1 0-1 .1-1.8 0-2.8z" fill="#f2b300"/></svg><span id="streakn">0</span></button>
+   <button class="stat" id="xpbtn" aria-label="XP"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z" fill="#f2b300" stroke="#b07f00" stroke-width="1.2" stroke-linejoin="round"/></svg><span id="xpn">0</span></button>
+   <button class="stat" id="setbtn" aria-label="Settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15.5a3.5 3.5 0 100-7 3.5 3.5 0 000 7z" fill="none" stroke="#1d1d1f" stroke-width="2"/><path d="M19.4 13.5l1.6 1.2-2 3.4-1.9-.7a7 7 0 01-2 1.2l-.3 2h-4l-.3-2a7 7 0 01-2-1.2l-1.9.7-2-3.4 1.6-1.2a7 7 0 010-3l-1.6-1.2 2-3.4 1.9.7a7 7 0 012-1.2l.3-2h4l.3 2a7 7 0 012 1.2l1.9-.7 2 3.4-1.6 1.2a7 7 0 010 3z" fill="none" stroke="#1d1d1f" stroke-width="1.6" stroke-linejoin="round"/></svg></button>
+  </div>
+ </div>
+</header>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <defs>
+  <g id="byte">
+   <rect x="6" y="10" width="52" height="44" rx="12" fill="#0055aa"/>
+   <rect x="6" y="10" width="52" height="11" rx="6" fill="#003f7f"/>
+   <circle cx="14" cy="15.5" r="2" fill="#8ec5ff"/><circle cx="21" cy="15.5" r="2" fill="#8ec5ff"/>
+   <rect x="12" y="25" width="40" height="24" rx="7" fill="#fff"/>
+   <circle cx="24" cy="35" r="3.6" fill="#1d1d1f"/><circle cx="40" cy="35" r="3.6" fill="#1d1d1f"/>
+   <path d="M27 42q5 4 10 0" stroke="#1d1d1f" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+  </g>
+ </defs>
+</svg>
+
+<style>
+.home{max-width:560px;margin:0 auto;padding:18px 16px 120px}
+.goal{display:flex;align-items:center;gap:16px;padding:16px;border:1px solid var(--line);border-radius:18px;margin-bottom:22px}
+.ring{width:62px;height:62px;flex:none;position:relative}
+.ring svg{width:62px;height:62px;transform:rotate(-90deg)}
+.ring b{position:absolute;inset:0;display:grid;place-items:center;font-size:14px;font-weight:800}
+.goal h2{font-size:19px}
+.goal p{margin:2px 0 0;color:var(--soft);font-size:15px}
+.unit{border-radius:18px;color:#fff;padding:16px 18px;margin:28px 0 8px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.unit small{display:block;font-weight:700;font-size:15px;opacity:.95}
+.unit h2{font-size:21px}
+.unit a{flex:none;color:#fff;font-weight:700;font-size:15px;border:2px solid rgba(255,255,255,.75);border-radius:12px;padding:8px 12px;text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+.path{position:relative;display:flex;flex-direction:column;align-items:center;gap:22px;padding:56px 0 6px}
+.node{position:relative;display:flex;flex-direction:column;align-items:center;gap:8px;width:180px}
+.nb{width:78px;height:72px;border-radius:50%;border:0;display:grid;place-items:center;transition:transform .1s;position:relative}
+.nb svg{width:34px;height:34px}
+.nb:active{transform:translateY(4px)}
+.node .nl{font-weight:700;font-size:15px;text-align:center;line-height:1.25}
+.node.locked .nb{background:#e5e5ea;box-shadow:0 6px 0 #c7c7cc;cursor:not-allowed}
+.node.locked .nl{color:var(--soft)}
+.stars{display:flex;gap:2px;height:18px}
+.stars svg{width:18px;height:18px}
+.here{position:absolute;top:-46px;left:50%;transform:translateX(-50%);background:#fff;border:2px solid var(--line);border-radius:12px;padding:4px 12px;font-weight:800;font-size:15px;white-space:nowrap;animation:bob 1.6s ease-in-out infinite}
+.here::after{content:"";position:absolute;left:50%;bottom:-8px;width:12px;height:12px;background:#fff;border-right:2px solid var(--line);border-bottom:2px solid var(--line);transform:translateX(-50%) rotate(45deg)}
+@keyframes bob{50%{transform:translate(-50%,-5px)}}
+.cheer{display:flex;align-items:center;gap:14px;margin:30px 0 0;padding:16px;border-radius:18px;background:var(--card)}
+.cheer svg{width:56px;height:56px;flex:none}
+.cheer p{margin:0}
+</style>
+<main class="home" id="home" aria-labelledby="hometitle">
+ <h1 class="sr" id="hometitle">Practice path</h1>
+ <div class="goal">
+  <div class="ring" aria-hidden="true"><svg viewBox="0 0 62 62"><circle cx="31" cy="31" r="26" fill="none" stroke="#e5e5ea" stroke-width="8"/><circle id="ringfg" cx="31" cy="31" r="26" fill="none" stroke="#f2b300" stroke-width="8" stroke-linecap="round" stroke-dasharray="0 164"/></svg><b id="ringtxt">0</b></div>
+  <div><h2>Daily goal: 30 XP</h2><p id="goaltxt">Finish one level to get going.</p></div>
+ </div>
+ <div id="map"></div>
+ <div class="cheer"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#byte"/></svg><p id="byteline">Hi, I'm Byte. Each level takes about five minutes. Nothing is timed, so go at your own pace.</p></div>
+</main>
+
+<style>
+.play{position:fixed;inset:0;background:#fff;z-index:20;display:flex;flex-direction:column}
+.play[hidden]{display:none}
+.ptop{max-width:640px;width:100%;margin:0 auto;display:flex;align-items:center;gap:12px;padding:12px 16px}
+.x{width:44px;height:44px;border:0;background:none;display:grid;place-items:center;border-radius:10px;flex:none}
+.x svg{width:22px;height:22px}
+.prog{flex:1;height:16px;background:#e5e5ea;border-radius:9px;overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:var(--blue);border-radius:9px;transition:width .35s}
+.hearts{display:flex;align-items:center;gap:4px;font-weight:800;color:var(--bad);min-width:52px;justify-content:flex-end}
+.hearts svg{width:24px;height:24px}
+.qwrap{flex:1;overflow-y:auto}
+.q{max-width:640px;margin:0 auto;padding:12px 16px 24px}
+.qk{font-weight:700;font-size:15px;color:var(--blue);margin:6px 0 8px}
+.q h2{font-size:clamp(22px,5vw,27px);margin-bottom:18px}
+.opts{display:grid;gap:12px}
+.opt{display:flex;align-items:center;gap:14px;text-align:left;width:100%;min-height:58px;padding:12px 16px;background:#fff;border:2px solid var(--line);border-bottom-width:4px;border-radius:16px;font-size:17px;font-weight:600}
+.opt .k{flex:none;width:28px;height:28px;border:2px solid var(--line);border-radius:8px;display:grid;place-items:center;font-size:14px;font-weight:700;color:var(--soft)}
+.opt[aria-pressed=true]{border-color:var(--blue);background:#e8f1fb}
+.opt[aria-pressed=true] .k{border-color:var(--blue);color:var(--blue)}
+.opt.good{border-color:var(--ok);background:var(--okbg)}
+.opt.wrong{border-color:var(--bad);background:var(--badbg)}
+.opt.wrong .k{border-color:var(--bad);color:var(--bad)}.opt.good .k{border-color:var(--ok);color:var(--ok)}
+.opt:disabled{cursor:default}
+.sent{font-size:20px;line-height:1.9;margin:0 0 18px;padding:16px;border-radius:16px;background:var(--card)}
+.blank{display:inline-block;min-width:110px;border-bottom:3px solid var(--blue);text-align:center;font-weight:800;color:var(--blue);padding:0 6px;line-height:1.4}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chips .opt{width:auto;min-height:52px;font-family:ui-monospace,Menlo,monospace;font-size:16px}
+.line{min-height:64px;border-bottom:2px solid var(--line);display:flex;flex-direction:column;gap:8px;padding:8px 0 14px;margin-bottom:16px}
+.line .ph{color:var(--soft);font-size:15px;padding:12px 0}
+.tile{display:flex;gap:10px;align-items:center;text-align:left;min-height:52px;padding:10px 14px;border:2px solid var(--line);border-bottom-width:4px;border-radius:14px;background:#fff;font-weight:600;font-size:16px;width:100%}
+.tile b{flex:none;width:26px;height:26px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-size:14px}
+.bank{display:grid;gap:10px}
+.bank .tile.used{visibility:hidden}
+.match{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.match .opt{min-height:64px;justify-content:center;text-align:center;font-size:15.5px;padding:10px}
+.match .opt.paired{border-color:var(--ok);background:var(--okbg);color:var(--ok);border-bottom-width:2px}
+.match .opt.flash{border-color:var(--bad);background:var(--badbg);animation:shake .3s}
+@keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+</style>
+<section class="play" id="play" hidden aria-labelledby="qtitle">
+ <div class="ptop">
+  <button class="x" id="quit" aria-label="Leave level"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" stroke="#48484a" stroke-width="2.6" stroke-linecap="round"/></svg></button>
+  <div class="prog" role="progressbar" aria-label="Level progress" aria-valuemin="0" aria-valuemax="100" id="progbar"><i id="progfill"></i></div>
+  <div class="hearts" id="hearts" aria-label="Hearts"></div>
+ </div>
+ <div class="qwrap"><div class="q" id="q"></div></div>
+ <style>
+ .foot{border-top:2px solid var(--line);background:#fff;transition:background .2s}
+ .foot .in{max-width:640px;margin:0 auto;padding:16px 16px calc(16px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:12px}
+ .fb{display:none;gap:14px;align-items:flex-start}
+ .fb svg{width:44px;height:44px;flex:none}
+ .fb h3{font-size:21px}
+ .fb p{margin:2px 0 0;font-size:16px}
+ .foot.ok{background:var(--okbg);border-color:#b9dfc0}.foot.ok .fb{display:flex}.foot.ok h3{color:var(--ok)}
+ .foot.bad{background:var(--badbg);border-color:#f2b8bf}.foot.bad .fb{display:flex}.foot.bad h3{color:var(--bad)}
+ .foot p{color:var(--ink)}
+ .go{width:100%;min-height:54px;border:0;border-radius:16px;font-size:18px;font-weight:800;background:var(--blue);color:#fff;box-shadow:0 5px 0 var(--blued)}
+ .go:active{transform:translateY(3px);box-shadow:0 2px 0 var(--blued)}
+ .go:disabled{background:#e5e5ea;color:#48484a;box-shadow:0 5px 0 #c7c7cc;cursor:not-allowed}
+ .foot.ok .go{background:var(--ok);box-shadow:0 5px 0 #0c3d18}
+ .foot.bad .go{background:var(--bad);box-shadow:0 5px 0 #6b0009}
+ .skip{background:none;border:0;color:var(--soft);font-weight:700;min-height:44px;font-size:16px}
+ </style>
+ <div class="foot" id="foot">
+  <div class="in">
+   <div class="fb" role="status" aria-live="polite" id="fb"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#byte"/></svg><div><h3 id="fbt"></h3><p id="fbd"></p></div></div>
+   <button class="go" id="go" disabled>Check</button>
+  </div>
+ </div>
+</section>
+
+<style>
+.done{position:fixed;inset:0;z-index:25;background:#fff;display:flex;align-items:center;justify-content:center;padding:24px}
+.done[hidden]{display:none}
+.dbox{max-width:440px;width:100%;text-align:center}
+.dbox .byte{width:120px;height:120px;animation:hop .7s cubic-bezier(.3,1.6,.5,1)}
+@keyframes hop{from{transform:translateY(30px) scale(.7);opacity:0}}
+.dbox h2{font-size:30px;margin:10px 0 4px}
+.dbox p{color:var(--soft);margin:0 0 20px}
+.dstars{display:flex;justify-content:center;gap:8px;margin:6px 0 18px}
+.dstars svg{width:44px;height:44px}
+.dstars svg.on{animation:pop .45s cubic-bezier(.3,1.6,.5,1) backwards}
+@keyframes pop{from{transform:scale(.2);opacity:0}}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:24px}
+.tl{border:2px solid var(--line);border-radius:16px;padding:10px 6px}
+.tl small{display:block;font-weight:700;font-size:13px;color:var(--soft)}
+.tl b{font-size:24px;font-weight:800}
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:30;width:100%;height:100%}
+.dlg{position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.4);display:flex;align-items:flex-end;justify-content:center}
+.dlg[hidden]{display:none}
+.dlgb{background:#fff;width:100%;max-width:560px;border-radius:22px 22px 0 0;padding:22px 20px calc(22px + env(safe-area-inset-bottom,0px))}
+.dlgb h2{font-size:22px;margin-bottom:6px}
+.dlgb p{color:var(--soft);margin:0 0 16px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0;border-top:1px solid var(--line)}
+.row b{display:block}.row span{font-size:15px;color:var(--soft)}
+.sw{flex:none;width:56px;height:34px;border-radius:17px;border:0;background:#c7c7cc;position:relative}
+.sw::after{content:"";position:absolute;top:3px;left:3px;width:28px;height:28px;border-radius:50%;background:#fff;transition:left .2s;box-shadow:0 1px 3px rgba(0,0,0,.25)}
+.sw[aria-checked=true]{background:var(--ok)}.sw[aria-checked=true]::after{left:25px}
+.ghost{width:100%;min-height:50px;border-radius:14px;border:2px solid var(--line);background:#fff;font-weight:700;font-size:16px;margin-top:10px}
+.danger{color:var(--bad)}
+</style>
+<section class="done" id="done" hidden aria-labelledby="dtitle">
+ <div class="dbox">
+  <svg class="byte" viewBox="0 0 64 64" aria-hidden="true"><use href="#byte"/></svg>
+  <h2 id="dtitle">Level complete!</h2>
+  <p id="dsub"></p>
+  <div class="dstars" id="dstars"></div>
+  <div class="tiles"><div class="tl"><small>XP earned</small><b id="dxp">0</b></div><div class="tl"><small>Accuracy</small><b id="dacc">0%</b></div><div class="tl"><small>Streak</small><b id="dstreak">0</b></div></div>
+  <button class="go" id="dgo">Continue</button>
+ </div>
+</section>
+
+<div class="dlg" id="dlg" hidden role="dialog" aria-modal="true" aria-labelledby="dlgt">
+ <div class="dlgb" id="dlgb"></div>
+</div>
+<canvas id="confetti" aria-hidden="true"></canvas>
+<p class="sr" role="status" aria-live="polite" id="live"></p>
+
+<script>
+{
+const COURSE="../index.html";
+const UNITS=[
+{t:"Build your first app",c:"#0055aa",d:"#003f7f",lesson:"index.html",nodes:[
+ {t:"The big idea",i:"spark",qs:[
+  {k:"mc",q:"In vibe coding, who writes the code?",a:["You do, line by line","Claude does, from your plain-English requests","A freelancer you hire"],r:1,w:"You describe what you want; Claude writes the code."},
+  {k:"order",q:"Put the vibe coding loop in order.",items:["You ask in plain English","Claude plans and asks permission","Claude edits your files","You check the result in your browser"],w:"Ask, allow, review, repeat."},
+  {k:"mc",q:"What is localhost?",a:["A public website anyone can visit","A private preview only your computer can open","A setting in the Claude app"],r:1,w:"Nobody else can see localhost. Your app goes public in Unit 4."},
+  {k:"fill",q:"Complete the command.",pre:"To start your app's preview, type",post:"in the terminal.",a:["npm run dev","git push","claude"],r:0,w:"npm run dev starts the dev server, which runs your preview."}]},
+ {t:"Talking to Claude",i:"chat",qs:[
+  {k:"mc",q:"What's the best way to ask Claude for changes?",a:["One change per message","Every change in one long message","Edit the code yourself first"],r:0,w:"One change at a time makes problems easy to spot and undo."},
+  {k:"mc",q:"Claude shows a permission box. What do you do?",a:["Close the app","Read the request, then click Allow","Ignore it and wait"],r:1,w:"Permission boxes are normal. Read, then allow."},
+  {k:"match",q:"Match each word to its meaning.",pairs:[["Brief","Short description of your app"],["Prompt","A message you send to Claude"],["Localhost","Your private preview address"],["Dev server","Program that runs the preview"]],w:"These four words come up all the time."},
+  {k:"mc",q:"Your browser shows a red error. What's your first move?",a:["Start the project over","Copy the error into Claude and ask what it means","Close the browser"],r:1,w:"Claude can explain and fix most errors from the message alone."}]},
+ {t:"Your tools",i:"tools",qs:[
+  {k:"match",q:"Match each tool to its job.",pairs:[["VS Code","Shows your project's files"],["Terminal","Type commands instead of clicking"],["CLAUDE.md","Your standing rules for Claude"],["Next.js","Toolkit Claude builds your site with"]],w:"You don't need to master these. Claude does the heavy lifting."},
+  {k:"fill",q:"Complete the sentence.",pre:"To stop the preview in the terminal, press",post:".",a:["Ctrl+C","Ctrl+V","Esc"],r:0,w:"Ctrl+C stops the dev server. npm run dev starts it again."},
+  {k:"mc",q:"What does CLAUDE.md do?",a:["Stores your app's data","Gives Claude your ground rules every session","Publishes your app"],r:1,w:"Claude reads CLAUDE.md at the start of every session."},
+  {k:"order",q:"Put the terminal setup in order.",items:["Open your app's folder in VS Code","Open a new terminal","Type claude and press Enter","Ask your first question"],w:"Folder, terminal, claude, question."}]}]},
+{t:"Turn your design into code",c:"#075a3f",d:"#043d2a",lesson:"lesson-2.html",nodes:[
+ {t:"Design for code",i:"pen",qs:[
+  {k:"mc",q:"Why use auto layout in Figma?",a:["Code is built the same way, so Claude matches it more easily","Figma requires it","It makes files smaller"],r:0,w:"Auto layout mirrors how web layouts stack and space things."},
+  {k:"mc",q:"Which layer name helps Claude most?",a:["Frame 482","ItemCard","Rectangle copy 3"],r:1,w:"Plain names tell Claude what each part is."},
+  {k:"mc",q:"What's the free way to show Claude your design?",a:["Export a PNG and drag it into Claude","Describe it from memory","Email it to Figma"],r:0,w:"Screenshots work for the whole course. MCP is optional."},
+  {k:"fill",q:"Complete the sentence.",pre:"A reusable piece of interface, like a card, is a",post:".",a:["component","commit","column"],r:0,w:"Components are built once and reused everywhere."}]},
+ {t:"Live information",i:"globe",qs:[
+  {k:"mc",q:"What does an API do?",a:["Stores your files","Lets your app get information from another website","Publishes your app"],r:1,w:"APIs bring in things like book covers or the weather."},
+  {k:"mc",q:"The API fails to load. What should people see?",a:["A friendly message","A crash","A blank page"],r:0,w:"Good apps explain what went wrong and what to do."},
+  {k:"order",q:"Put the save-and-reload journey in order.",items:["You add an item","Your app sends it to Supabase","Supabase saves a new row","After a refresh, your app loads it back"],w:"That's a database at work."},
+  {k:"match",q:"Match each word to its meaning.",pairs:[["API","Ask another site for data"],["Supabase","Stores your app's data"],["SQL","Language databases understand"],["Table","Where one kind of item is kept"]],w:"Claude writes the SQL; you paste and run it."}]},
+ {t:"Keys and data",i:"key",qs:[
+  {k:"mc",q:"Where do your Supabase keys live?",a:[".env.local","README.md","BRIEF.md"],r:0,w:".env.local is a private file on your computer."},
+  {k:"mc",q:"Why keep .env.local off GitHub?",a:["It's too big","It holds your secret keys","GitHub rejects it"],r:1,w:"Anyone with your keys could use your database."},
+  {k:"fill",q:"Complete the sentence.",pre:"After changing .env.local, stop the preview and run",post:"again.",a:["npm run dev","git push","claude"],r:0,w:"Key changes only apply after a restart."},
+  {k:"mc",q:"Where can you see the items your app saved?",a:["Table Editor","Storage","Billing"],r:0,w:"Table Editor shows every row in your tables."}]}]},
+{t:"Add logins and polish",c:"#7a1f5c",d:"#561542",lesson:"lesson-3.html",nodes:[
+ {t:"Save points",i:"git",qs:[
+  {k:"mc",q:"What is a commit?",a:["A save point you can return to","A message to Claude","A kind of login"],r:0,w:"GitHub keeps your commits safe online."},
+  {k:"match",q:"Match each word to its meaning.",pairs:[["Git","Records save points"],["Commit","One save point"],["Repository","Your project on GitHub"],["Branch","A safe copy for experiments"]],w:"Together they mean a bad change is never permanent."},
+  {k:"mc",q:"Something works. What do you tell Claude?",a:["Commit it and push it to GitHub","Delete the branch","Start over"],r:0,w:"Saving often is the best habit you can build."},
+  {k:"mc",q:"Should .env.local appear in your GitHub repository?",a:["Yes, always","No, never"],r:1,w:"Your keys stay on your computer."}]},
+ {t:"Logins",i:"lock",qs:[
+  {k:"order",q:"Put the sign-in journey in order.",items:["You sign in","Supabase checks your password","Your app gets a pass","The database returns only your rows"],w:"Sign in, get a pass, see only what's yours."},
+  {k:"mc",q:"What does Row Level Security do?",a:["Speeds up the database","Lets each person reach only their own rows","Encrypts passwords"],r:1,w:"It filters rows by who owns them."},
+  {k:"mc",q:"How do you test that data is private?",a:["Sign in as two users and compare","Ask a friend if it looks fine","Trust that it works"],r:0,w:"User 2 should see an empty list."},
+  {k:"fill",q:"Complete the sentence.",pre:"While testing sign-ups, switch off",post:"so you don't run out of emails.",a:["Confirm email","Row Level Security","the database"],r:0,w:"Switch it back on before you share your app."}]},
+ {t:"Polish for everyone",i:"heart",qs:[
+  {k:"mc",q:"In a keyboard test, which key moves between items?",a:["Tab","Shift","Space"],r:0,w:"Tab moves forward; Enter presses."},
+  {k:"mc",q:"What Lighthouse accessibility score should you aim for?",a:["90 or higher","50 or higher","Any score"],r:0,w:"90+ means most common issues are fixed."},
+  {k:"mc",q:"Someone taps Delete. What's the kindest design?",a:["Delete instantly","Ask \"Are you sure?\" first","Hide the button"],r:1,w:"A quick confirmation prevents painful mistakes."},
+  {k:"fill",q:"Complete the sentence.",pre:"Try risky ideas on a",post:"so your working version stays safe.",a:["branch","table","domain"],r:0,w:"Merge it if you like it; delete it if you don't."}]}]},
+{t:"Put your app online",c:"#1d1d1f",d:"#000000",lesson:"lesson-4.html",nodes:[
+ {t:"Deploy",i:"rocket",qs:[
+  {k:"order",q:"Put the first deploy in order.",items:["Push to GitHub","Import the project into Vercel","Add your environment variables","Click Deploy"],w:"Then copy your new public address."},
+  {k:"mc",q:"Why add your keys in Vercel by hand?",a:["Vercel can't see .env.local, because it never goes to GitHub","It makes the app faster","Vercel likes retyping"],r:0,w:"Vercel needs its own copy of your keys."},
+  {k:"mc",q:"What's your app's public address called?",a:["A domain","A branch","A prompt"],r:0,w:"Like your-app.vercel.app."},
+  {k:"fill",q:"Complete the sentence.",pre:"Vercel rebuilds your live app every time you",post:".",a:["push to GitHub","open VS Code","refresh the page"],r:0,w:"Push, build, live. Every time."}]},
+ {t:"Live logins",i:"link",qs:[
+  {k:"mc",q:"On the live site, login sends you to localhost. What's the fix?",a:["Update the Site URL in Supabase","Delete the app","Change the fonts"],r:0,w:"Supabase only sends people to addresses you've approved."},
+  {k:"fill",q:"Complete the redirect URL.",pre:"https://your-app.vercel.app",post:"",a:["/**","/home",".md"],r:0,w:"/** allows every page of your app."},
+  {k:"mc",q:"You fixed a key in Vercel. What's next?",a:["Redeploy","Nothing","Import the project again"],r:0,w:"Key changes apply after a redeploy."},
+  {k:"mc",q:"Before sharing your app, switch back on…",a:["Confirm email","Dark mode","Test mode"],r:0,w:"Confirmation emails keep sign-ups genuine."}]},
+ {t:"Ship it",i:"flag",qs:[
+  {k:"mc",q:"What do automatic tests do?",a:["Click through your app and flag what breaks","Make your app faster","Write your README"],r:0,w:"They catch mistakes before your users do."},
+  {k:"mc",q:"Why break something on purpose?",a:["To see what a failing test looks like","To annoy Claude","No reason"],r:0,w:"Knowing what failure looks like makes tests useful."},
+  {k:"match",q:"Match each word to its meaning.",pairs:[["Deploy","Put your app online"],["Domain","Your app's web address"],["Environment variable","A secret setting at your host"],["Test","An automatic check"]],w:"You now speak fluent shipping."},
+  {k:"mc",q:"When is your app truly done?",a:["When a stranger can sign up and use it without help","When it looks nice on your computer","When Claude says so"],r:0,w:"Real people, real use. That's the finish line."}]}]}
+];
+const ICON={
+ spark:'<path d="M12 2l2.2 6.3L20.5 10l-6.3 2.2L12 18.5l-2.2-6.3L3.5 10l6.3-1.7z" fill="#fff"/>',
+ chat:'<path d="M4 5h16v11H9l-5 4z" fill="#fff"/>',
+ tools:'<path d="M14.5 3a4.5 4.5 0 00-4.2 6.1L3 16.4 5.6 19l7.3-7.3A4.5 4.5 0 0019 7.5l-2.6 2.6-2.5-.4-.4-2.5L16.1 4.6A4.5 4.5 0 0014.5 3z" fill="#fff"/>',
+ pen:'<path d="M4 20l1-5L15.5 4.5l4 4L9 19z" fill="#fff"/>',
+ globe:'<circle cx="12" cy="12" r="8.5" fill="none" stroke="#fff" stroke-width="2.4"/><path d="M3.5 12h17M12 3.5c-3 3.5-3 13.5 0 17M12 3.5c3 3.5 3 13.5 0 17" stroke="#fff" stroke-width="2" fill="none"/>',
+ key:'<circle cx="8" cy="12" r="4.5" fill="none" stroke="#fff" stroke-width="2.6"/><path d="M12.5 12H21M18 12v3.5M21 12v3" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/>',
+ git:'<circle cx="7" cy="6" r="2.6" fill="#fff"/><circle cx="7" cy="18" r="2.6" fill="#fff"/><circle cx="17" cy="9" r="2.6" fill="#fff"/><path d="M7 8.5v7M17 11.5c0 3-4 3.5-8.5 5.5" stroke="#fff" stroke-width="2.4" fill="none"/>',
+ lock:'<rect x="5" y="10.5" width="14" height="10" rx="2.5" fill="#fff"/><path d="M8 10.5V8a4 4 0 018 0v2.5" stroke="#fff" stroke-width="2.6" fill="none"/>',
+ heart:'<path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0112 7.6 4.3 4.3 0 0119.5 10c0 5.4-7.5 10-7.5 10z" fill="#fff"/>',
+ rocket:'<path d="M12 2.5c3.5 2.5 5 6.5 4.2 11L12 17l-4.2-3.5C7 9 8.5 5 12 2.5z" fill="#fff"/><path d="M8 14l-3 4h4M16 14l3 4h-4" fill="#fff"/><circle cx="12" cy="9.5" r="1.8" fill="currentColor"/>',
+ link:'<path d="M10 14a4 4 0 005.7 0l3-3a4 4 0 00-5.7-5.7l-1 1M14 10a4 4 0 00-5.7 0l-3 3a4 4 0 005.7 5.7l1-1" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round"/>',
+ flag:'<path d="M6 21V4M6 4h11l-2.5 4L17 12H6" stroke="#fff" stroke-width="2.6" fill="#fff" stroke-linejoin="round"/>'};
+const CHECK='<path d="M6 12.5l4 4 8-9" stroke="#fff" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>';
+const LOCK='<rect x="6" y="11" width="12" height="9" rx="2" fill="#8e8e93"/><path d="M8.5 11V8.5a3.5 3.5 0 017 0V11" stroke="#8e8e93" stroke-width="2.4" fill="none"/>';
+const STAR=on=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9z" fill="${on?"#f2b300":"#e5e5ea"}" stroke="${on?"#b07f00":"#c7c7cc"}" stroke-width="1"/></svg>`;
+const HEART='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8-4.9-8-10.7A4.6 4.6 0 0112 7.7a4.6 4.6 0 018 2.6C20 16.1 12 21 12 21z" fill="#a3000f"/></svg>';
+const RIGHT=["Nice!","Spot on.","You got it.","Exactly right.","Great job."];
+const KEY="vibe-practice-v1";
+const today=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
+const dayDiff=(a,b)=>Math.round((new Date(b+"T12:00")-new Date(a+"T12:00"))/864e5);
+let S={xp:0,streak:0,last:"",day:"",dayxp:0,stars:{},relaxed:false};
+try{S=Object.assign(S,JSON.parse(localStorage.getItem(KEY)||"{}"))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+if(S.day!==today()){S.day=today();S.dayxp=0}
+if(S.last&&dayDiff(S.last,today())>1)S.streak=0;
+const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+const $=id=>document.getElementById(id);
+const live=m=>{$("live").textContent="";setTimeout(()=>$("live").textContent=m,30)};
+const flat=[];UNITS.forEach((u,ui)=>u.nodes.forEach((n,ni)=>flat.push({u:ui,n:ni,id:ui+"-"+ni})));
+const unlocked=id=>{const k=flat.findIndex(f=>f.id===id);return k===0||S.stars[flat[k-1].id]!=null};
+const current=()=>{const f=flat.find(f=>S.stars[f.id]==null);return f?f.id:null};
+
+/* ---------- home ---------- */
+function renderHome(){
+ $("streakn").textContent=S.streak;$("xpn").textContent=S.xp;
+ $("streakbtn").setAttribute("aria-label",`${S.streak} day streak`);$("xpbtn").setAttribute("aria-label",`${S.xp} XP total`);
+ const g=Math.min(S.dayxp,30);$("ringfg").setAttribute("stroke-dasharray",`${g/30*163.4} 164`);$("ringtxt").textContent=g;
+ $("goaltxt").textContent=S.dayxp>=30?`Goal reached with ${S.dayxp} XP today. Nicely done.`:S.dayxp>0?`${S.dayxp} of 30 XP today. ${30-S.dayxp} to go.`:"Finish one level to get going.";
+ const cur=current();
+ $("map").innerHTML=UNITS.map((u,ui)=>`<section aria-labelledby="u${ui}"><div class="unit" style="background:${u.c}"><div><small>Unit ${ui+1}</small><h2 id="u${ui}">${esc(u.t)}</h2></div><a href="${COURSE}">Guide</a></div><div class="path">${u.nodes.map((n,ni)=>{
+  const id=ui+"-"+ni,st=S.stars[id],open=unlocked(id),off=[0,-62,0,62][(ni+ui)%4];
+  const bg=st!=null?u.c:open?u.c:"",sh=st!=null||open?`box-shadow:0 6px 0 ${u.d};background:${bg}`:"";
+  const label=`Level ${ni+1}: ${n.t}. ${st!=null?`Complete, ${st} of 3 stars.`:open?"Ready to start.":"Locked. Finish the level before it to unlock."}`;
+  return `<div class="node ${open?"":"locked"}" style="transform:translateX(${off}px)">${id===cur?'<span class="here" aria-hidden="true">Start</span>':""}<button class="nb" data-id="${id}" style="${sh}" aria-label="${esc(label)}" ${open?"":'aria-disabled="true"'}><svg viewBox="0 0 24 24" aria-hidden="true" style="color:${u.c}">${st!=null?CHECK:open?ICON[n.i]:LOCK}</svg></button><span class="nl" aria-hidden="true">${esc(n.t)}</span><span class="stars" aria-hidden="true">${st!=null?[1,2,3].map(k=>STAR(k<=st)).join(""):""}</span></div>`}).join("")}</div></section>`).join("");
+ const lines=cur==null?"You've cleared every level. Replay any level to earn more XP and stars.":S.streak>1?`${S.streak} days in a row. Keep the streak alive with one level today.`:"Hi, I'm Byte. Each level takes about five minutes. Nothing is timed, so go at your own pace.";
+ $("byteline").textContent=lines;
+}
+$("map").addEventListener("click",e=>{const b=e.target.closest(".nb");if(!b)return;const id=b.dataset.id;if(!unlocked(id)){live("That level is locked. Finish the level before it first.");return}start(id)});
+
+/* ---------- play ---------- */
+let P=null;
+function start(id){
+ const [ui,ni]=id.split("-").map(Number);const node=UNITS[ui].nodes[ni];
+ P={id,ui,ni,queue:node.qs.map((q,i)=>({...q,ix:i})),total:node.qs.length,right:0,first:0,missed:new Set(),xp:0,hearts:5,state:"ask",ans:null,cur:null,retry:false};
+ $("home").hidden=true;$("topbar").hidden=true;$("play").hidden=false;window.scrollTo(0,0);
+ next();
+}
+function hearts(){$("hearts").innerHTML=S.relaxed?'<span class="sr">Relaxed mode, no hearts</span>':HEART+`<span>${P.hearts}</span>`;$("hearts").setAttribute("aria-label",S.relaxed?"Relaxed mode":`${P.hearts} hearts left`)}
+function prog(){const p=Math.round(P.right/P.total*100);$("progfill").style.width=p+"%";$("progbar").setAttribute("aria-valuenow",p)}
+function next(){
+ hearts();prog();
+ const f=$("foot");f.className="foot";$("go").textContent="Check";$("go").disabled=true;P.state="ask";P.ans=null;
+ if(!P.queue.length)return finish(true);
+ P.cur=P.queue.shift();const q=P.cur;
+ const kind={mc:"Choose the answer",order:"Put in order",match:"Match the pairs",fill:"Fill the blank"}[q.k];
+ let h=`<p class="qk">${P.missed.has(q.ix)&&P.cur.again?"Try this one again":kind}</p><h2 id="qtitle" tabindex="-1">${esc(q.q)}</h2>`;
+ if(q.k==="mc")h+=`<div class="opts" role="group" aria-labelledby="qtitle">${q.a.map((a,i)=>`<button class="opt" aria-pressed="false" data-i="${i}"><span class="k" aria-hidden="true">${i+1}</span>${esc(a)}</button>`).join("")}</div>`;
+ if(q.k==="fill")h+=`<p class="sent">${esc(q.pre)} <span class="blank" id="blank" aria-label="blank">&nbsp;</span> ${esc(q.post)}</p><div class="chips opts" role="group" aria-labelledby="qtitle">${q.a.map((a,i)=>`<button class="opt" aria-pressed="false" data-i="${i}">${esc(a)}</button>`).join("")}</div>`;
+ if(q.k==="order"){P.order=[];P.shuf=shuffle(q.items.map((_,i)=>i));h+=`<div class="line" id="line" aria-label="Your order"><span class="ph">Tap the steps below in the right order.</span></div><div class="bank" id="bank">${P.shuf.map(i=>`<button class="tile" data-t="${i}">${esc(q.items[i])}</button>`).join("")}</div>`}
+ if(q.k==="match"){P.sel=null;P.done=0;P.slip=false;const L=shuffle(q.pairs.map((_,i)=>i)),R=shuffle(q.pairs.map((_,i)=>i));h+=`<div class="match">${L.map((i,k)=>`<button class="opt" aria-pressed="false" data-side="l" data-p="${i}" style="grid-column:1;grid-row:${k+1}">${esc(q.pairs[i][0])}</button>`).join("")}${R.map((i,k)=>`<button class="opt" aria-pressed="false" data-side="r" data-p="${i}" style="grid-column:2;grid-row:${k+1}">${esc(q.pairs[i][1])}</button>`).join("")}</div>`}
+ $("q").innerHTML=h;$("q").parentElement.scrollTop=0;
+ setTimeout(()=>$("qtitle").focus({preventScroll:true}),30);
+}
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}if(a.length>2&&a.every((v,i)=>v===i))[a[0],a[1]]=[a[1],a[0]];return a}
+$("q").addEventListener("click",e=>{
+ if(P.state!=="ask")return;const q=P.cur,b=e.target.closest("button");if(!b)return;
+ if(q.k==="mc"||q.k==="fill"){if(b.dataset.i==null)return;$("q").querySelectorAll(".opt").forEach(o=>o.setAttribute("aria-pressed",o===b));P.ans=+b.dataset.i;if(q.k==="fill")$("blank").textContent=q.a[P.ans];$("go").disabled=false}
+ if(q.k==="order"){
+  if(b.dataset.t!=null&&!b.classList.contains("used")){P.order.push(+b.dataset.t);b.classList.add("used")}
+  else if(b.dataset.o!=null){const t=P.order.splice(+b.dataset.o,1)[0];$("bank").querySelector(`[data-t="${t}"]`).classList.remove("used")}
+  $("line").innerHTML=P.order.length?P.order.map((t,k)=>`<button class="tile" data-o="${k}" aria-label="Step ${k+1}: ${esc(q.items[t])}. Tap to remove."><b aria-hidden="true">${k+1}</b>${esc(q.items[t])}</button>`).join(""):'<span class="ph">Tap the steps below in the right order.</span>';
+  $("go").disabled=P.order.length!==q.items.length}
+ if(q.k==="match"){
+  if(b.classList.contains("paired"))return;
+  if(!P.sel||P.sel.dataset.side===b.dataset.side){if(P.sel)P.sel.setAttribute("aria-pressed","false");P.sel=b;b.setAttribute("aria-pressed","true");return}
+  const a=P.sel;P.sel=null;a.setAttribute("aria-pressed","false");
+  if(a.dataset.p===b.dataset.p){[a,b].forEach(x=>{x.classList.add("paired");x.disabled=true;x.setAttribute("aria-label",x.textContent+", matched")});P.done++;live("Matched");
+   if(P.done===q.pairs.length){P.ans=P.slip?-1:1;check()}}
+  else{P.slip=true;[a,b].forEach(x=>{x.classList.add("flash");setTimeout(()=>x.classList.remove("flash"),500)});live("Not a match. Try again.")}}
+});
+function check(){
+ const q=P.cur;let ok;
+ if(q.k==="mc"||q.k==="fill")ok=P.ans===q.r;
+ if(q.k==="order")ok=P.order.every((t,k)=>t===k);
+ if(q.k==="match")ok=P.ans===1;
+ P.state="fb";const f=$("foot");
+ if(q.k==="mc"||q.k==="fill")$("q").querySelectorAll(".opt").forEach((o,i)=>{o.disabled=true;if(i===q.r)o.classList.add("good");else if(i===P.ans)o.classList.add("wrong")});
+ if(q.k==="order")$("line").querySelectorAll(".tile").forEach(t=>t.disabled=true),$("bank").querySelectorAll(".tile").forEach(t=>t.disabled=true);
+ if(ok){
+  P.right++;if(!P.missed.has(q.ix))P.first++;const gain=P.missed.has(q.ix)?5:10;P.xp+=gain;
+  f.className="foot ok";$("fbt").textContent=RIGHT[Math.random()*RIGHT.length|0]+` +${gain} XP`;$("fbd").textContent=q.w;
+ }else{
+  if(q.k==="match"){P.right++;P.xp+=5;f.className="foot ok";$("fbt").textContent="All matched. +5 XP";$("fbd").textContent="A couple of slips along the way. "+q.w}
+  else{
+   P.missed.add(q.ix);P.queue.push({...q,again:true});if(!S.relaxed)P.hearts--;
+   f.className="foot bad";$("fbt").textContent="Not quite.";
+   const correct=q.k==="order"?"The order is: "+q.items.map((s,k)=>(k+1)+". "+s).join(", ")+".":"Correct answer: "+q.a[q.r]+".";
+   $("fbd").textContent=correct+" "+q.w+" You'll see this again before the level ends.";
+  }}
+ prog();hearts();$("go").disabled=false;$("go").textContent="Continue";$("go").focus();
+}
+$("go").onclick=()=>{if(P.state==="ask")check();else if(!S.relaxed&&P.hearts<=0)finish(false);else next()};
+document.addEventListener("keydown",e=>{
+ if(!$("dlg").hidden&&e.key==="Escape"){closeDlg();return}
+ if($("play").hidden||!P)return;
+ if(e.key==="Enter"&&!$("go").disabled&&document.activeElement.tagName!=="BUTTON"){e.preventDefault();$("go").click();return}
+ if(P.state==="ask"&&(P.cur.k==="mc"||P.cur.k==="fill")&&/^[1-4]$/.test(e.key)){const o=$("q").querySelectorAll(".opt")[+e.key-1];if(o)o.click()}
+});
+$("quit").onclick=()=>openDlg(`<h2 id="dlgt">Leave this level?</h2><p>You'll lose progress in this level. Your XP and stars from finished levels stay.</p><button class="go" id="stay">Keep going</button><button class="ghost danger" id="leave">Leave level</button>`,()=>{$("stay").onclick=closeDlg;$("leave").onclick=()=>{closeDlg();home()}});
+function home(){$("play").hidden=true;$("done").hidden=true;$("home").hidden=false;$("topbar").hidden=false;P=null;renderHome()}
+
+/* ---------- finish ---------- */
+function finish(win){
+ $("play").hidden=true;$("done").hidden=false;
+ if(win){
+  const acc=Math.round(P.first/P.total*100),stars=acc===100?3:acc>=75?2:1,bonus=acc===100?5:0;P.xp+=bonus;
+  S.xp+=P.xp;S.dayxp+=P.xp;
+  if(S.last!==today()){S.streak=S.last&&dayDiff(S.last,today())===1?S.streak+1:1;S.last=today()}
+  S.stars[P.id]=Math.max(S.stars[P.id]||0,stars);save();
+  $("dtitle").textContent=stars===3?"Perfect level!":"Level complete!";
+  $("dsub").textContent=`${UNITS[P.ui].nodes[P.ni].t}${bonus?". Flawless bonus: +5 XP.":"."}`;
+  $("dstars").innerHTML=[1,2,3].map(k=>STAR(k<=stars).replace("<svg",`<svg class="${k<=stars?"on":""}" style="animation-delay:${.15*k}s"`)).join("");
+  $("dstars").setAttribute("aria-label",`${stars} of 3 stars`);$("dstars").setAttribute("role","img");
+  $("dxp").textContent="+"+P.xp;$("dacc").textContent=acc+"%";$("dstreak").textContent=S.streak;
+  $("dgo").textContent="Continue";confetti();
+ }else{
+  $("dtitle").textContent="Out of hearts";$("dsub").textContent="No problem. Every mistake taught you something. Try the level again, or switch on relaxed mode in settings.";
+  $("dstars").innerHTML="";$("dstars").removeAttribute("role");$("dxp").textContent="+0";$("dacc").textContent=Math.round(P.first/P.total*100)+"%";$("dstreak").textContent=S.streak;$("dgo").textContent="Back to the path";
+ }
+ setTimeout(()=>$("dgo").focus(),50);
+}
+$("dgo").onclick=home;
+
+/* ---------- dialogs ---------- */
+let lastF=null;
+function openDlg(html,bind){lastF=document.activeElement;$("dlgb").innerHTML=html;$("dlg").hidden=false;bind&&bind();const f=$("dlgb").querySelector("button");f&&f.focus()}
+function closeDlg(){$("dlg").hidden=true;lastF&&lastF.focus&&lastF.focus()}
+$("dlg").addEventListener("click",e=>{if(e.target.id==="dlg")closeDlg()});
+$("setbtn").onclick=()=>openDlg(`<h2 id="dlgt">Settings</h2><p>Your progress saves automatically in this browser.</p>
+ <div class="row"><div><b id="rlab">Relaxed mode</b><span>No hearts. Make as many mistakes as you like.</span></div><button class="sw" role="switch" id="relax" aria-checked="${S.relaxed}" aria-labelledby="rlab"></button></div>
+ <div class="row"><div><b>Lesson guide</b><span>The full step-by-step course.</span></div><a class="ghost" style="width:auto;display:inline-flex;align-items:center;padding:0 16px;text-decoration:none;color:#004a99;margin:0" href="${COURSE}">Open</a></div>
+ <button class="ghost danger" id="reset">Reset all progress</button><button class="go" id="close" style="margin-top:12px">Done</button>`,()=>{
+ $("relax").onclick=e=>{S.relaxed=!S.relaxed;save();e.currentTarget.setAttribute("aria-checked",S.relaxed);live(S.relaxed?"Relaxed mode on":"Relaxed mode off")};
+ $("close").onclick=closeDlg;
+ $("reset").onclick=()=>openDlg(`<h2 id="dlgt">Reset all progress?</h2><p>This clears your XP, streak and stars in this browser. It can't be undone.</p><button class="go" id="keep">Keep my progress</button><button class="ghost danger" id="wipe">Reset everything</button>`,()=>{$("keep").onclick=closeDlg;$("wipe").onclick=()=>{S={xp:0,streak:0,last:"",day:today(),dayxp:0,stars:{},relaxed:S.relaxed};save();closeDlg();renderHome();live("Progress reset")}});
+});
+$("streakbtn").onclick=()=>openDlg(`<h2 id="dlgt">${S.streak} day streak</h2><p>${S.streak?"Finish at least one level each day to keep it going.":"Finish a level today to start a streak."} Streaks count calendar days on this device.</p><button class="go" id="close">Got it</button>`,()=>$("close").onclick=closeDlg);
+$("xpbtn").onclick=()=>openDlg(`<h2 id="dlgt">${S.xp} XP</h2><p>Earn 10 XP for each first-try answer, 5 XP for a second try, and a 5 XP bonus for a flawless level. Today: ${S.dayxp} XP.</p><button class="go" id="close">Got it</button>`,()=>$("close").onclick=closeDlg);
+
+/* ---------- confetti ---------- */
+const cv=$("confetti"),cx=cv.getContext("2d");
+function confetti(){if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;cv.width=innerWidth;cv.height=innerHeight;const cols=["#0055aa","#f2b300","#155d27","#7a1f5c","#8ec5ff"];const ps=Array.from({length:120},()=>({x:innerWidth/2,y:innerHeight*.35,vx:(Math.random()-.5)*13,vy:-Math.random()*11-4,s:Math.random()*8+5,c:cols[Math.random()*5|0],r:Math.random()*6}));let f=0;const t=()=>{cx.clearRect(0,0,cv.width,cv.height);ps.forEach(p=>{p.vy+=.33;p.x+=p.vx;p.y+=p.vy;p.r+=.2;cx.save();cx.translate(p.x,p.y);cx.rotate(p.r);cx.fillStyle=p.c;cx.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);cx.restore()});if(++f<140)requestAnimationFrame(t);else cx.clearRect(0,0,cv.width,cv.height)};t()}
+
+save();renderHome();
+}
+</script>
+</body>
+</html>
