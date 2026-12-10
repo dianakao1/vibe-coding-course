@@ -58,7 +58,11 @@ button{font:inherit;cursor:pointer}
 </style>
 <header class="band top">
  <div class="wrap">
-    <nav class="lnav" aria-label="Course lessons"><span class="lnl">Lessons</span><ol><li><a href="index.html" aria-current="page" aria-label="Lesson 1: Build your first app">1</a></li><li><a href="lesson-2.html" aria-label="Lesson 2: Turn your design into code">2</a></li><li><a href="lesson-3.html" aria-label="Lesson 3: Add logins and polish your app">3</a></li><li><a href="lesson-4.html" aria-label="Lesson 4: Put your app on the internet">4</a></li></ol></nav>
+    <div class="course">
+     <div class="crow"><a class="cname" href="index.html">Vibe coding course</a><button type="button" class="lmbtn" id="lmbtn" aria-expanded="true" aria-controls="lmenu">All lessons<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5L6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button></div>
+     <p class="ctag">Build and launch a real web app with Claude, in 4 lessons.</p>
+     <nav class="lmenu open" id="lmenu" aria-label="Course lessons"><ol><li><a href="index.html" data-l="1" aria-current="page"><span class="lnum" aria-hidden="true">1</span><span class="ltx"><small>Lesson 1</small><b>Build your first app</b></span><span class="lst"></span></a></li><li><a href="lesson-2.html" data-l="2"><span class="lnum" aria-hidden="true">2</span><span class="ltx"><small>Lesson 2</small><b>Turn your design into code</b></span><span class="lst"></span></a></li><li><a href="lesson-3.html" data-l="3"><span class="lnum" aria-hidden="true">3</span><span class="ltx"><small>Lesson 3</small><b>Add logins and polish your app</b></span><span class="lst"></span></a></li><li><a href="lesson-4.html" data-l="4"><span class="lnum" aria-hidden="true">4</span><span class="ltx"><small>Lesson 4</small><b>Put your app on the internet</b></span><span class="lst"></span></a></li></ol><div class="lfoot"><span id="cprog">0 of 4 lessons done</span><a class="lprac" href="practice/">Practice app: quick quizzes with XP</a></div></nav>
+    </div>
     <div class="toprow">
    <div>
     <h1 id="top-title" tabindex="-1"><span class="eyebrow">Lesson 1 of 4<span class="sr">:</span></span> Build your first app</h1>
@@ -72,6 +76,22 @@ button{font:inherit;cursor:pointer}
  </div>
 </header>
 <div class="mbar" id="mbar"><button type="button" class="mtop totop-btn" aria-label="Scroll to top"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 13V3.5M3.5 7.5 8 3l4.5 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="mtl">Top</span></button><div class="mtx"><span id="mtxt">Step 1 of 6</span><div class="mtrack"><i id="mfill" style="width:0"></i></div></div><button id="mgo">Go to step 1</button></div>
+<section class="band setup" id="setup" aria-labelledby="setuph">
+ <div class="wrap">
+  <h2 id="setuph"><span class="eyebrow">Before you start<span class="sr">:</span></span> Set up your tools</h2>
+  <p class="min">Do this once, for the whole course. It takes about an hour. Cost: about $20 a month for Claude Pro, which Claude Code needs. Everything else has a free plan.</p>
+  <ul class="sl" id="setuplist">
+   <li><label><input type="checkbox" data-s="0"><span><b>Get Claude Pro.</b> On claude.ai, open <b>Settings</b> › <b>Billing</b> and upgrade.</span></label></li>
+   <li><label><input type="checkbox" data-s="1"><span><b>Install the Claude desktop app</b> from claude.ai/download, then sign in. You'll use its Code tab in Step 2.</span></label></li>
+   <li><label><input type="checkbox" data-s="2"><span><b>Install VS Code</b> from code.visualstudio.com, with the default options.</span></label></li>
+   <li><label><input type="checkbox" data-s="3"><span><b>Install Node.js.</b> On nodejs.org, download the <b>LTS</b> version and run the installer. Your app needs it to run.</span></label></li>
+   <li><label><input type="checkbox" data-s="4"><span><b>Create a free GitHub account</b> at github.com, then sign up for supabase.com and vercel.com using <b>Continue with GitHub</b>.</span></label></li>
+   <li><label><input type="checkbox" data-s="5"><span><b>Create a free Figma account</b> at figma.com. You'll need it in Lesson 2.</span></label></li>
+  </ul>
+  <p class="min"><b>Check:</b> in VS Code, choose <b>Terminal</b> › <b>New Terminal</b>, type <code>node -v</code> and press Enter. A version number like <code>v22.11.0</code> means you're ready. If it says "command not found", restart your computer and try again.</p>
+  <p class="setupdone" role="status">You're all set up. Start with Step 1 below.</p>
+ </div>
+</section>
 
 
 <style>
@@ -333,7 +353,7 @@ button{font:inherit;cursor:pointer}
  <div class="wrap">
   <h2><span class="eyebrow">End of Lesson 1<span class="sr">:</span></span> <span id="fintitle">What done looks like</span></h2>
   <p id="fintext" aria-live="polite">Your app opens at its localhost address, shows sample items, and has at least two screens. Mark all six steps as done and answer the quiz to finish the lesson.</p>
-  <p class="nextl"><a class="nextbtn" href="lesson-2.html">Go to Lesson 2: Turn your design into code</a></p>
+  <p class="nextl"><a class="nextbtn" href="lesson-2.html">Go to Lesson 2: Turn your design into code</a><a class="pracbtn" href="practice/">Practice Lesson 1 in the practice app</a></p>
  </div>
  <div class="wrap reset">
   <button type="button" class="linkbtn" id="reset">Clear Lesson 1 progress</button>
@@ -686,15 +706,60 @@ kbd{font:600 .85em/1 'Atkinson Hyperlegible Next',-apple-system,sans-serif;color
 }
 </style>
 <style>
-.lnav{display:flex;align-items:center;gap:12px;margin:0 0 26px;font-size:15px;color:#48484a}
-.lnav ol{display:flex;gap:6px;list-style:none;margin:0;padding:0}
-.lnav a{display:grid;place-items:center;min-width:44px;height:44px;border-radius:10px;color:#004a99;font-weight:600;text-decoration:none;border:1px solid #c9ced8;background:#fff}
-.lnav a:hover{text-decoration:underline;text-underline-offset:3px}
-.lnav a[aria-current]{background:#1d1d1f;color:#fff;border-color:#1d1d1f}
-.nextl{margin:22px 0 0}
+/* course header: named lessons distinct from numbered steps */
+.top .toprow{flex-direction:column;align-items:flex-start}
+.top .meter{text-align:left}
+.course{margin:0 0 30px}
+.crow{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.cname{font-weight:700;font-size:17px;color:#1d1d1f;text-decoration:none}
+.cname:hover{text-decoration:underline;text-underline-offset:3px}
+.ctag{margin:4px 0 14px;color:#48484a;font-size:16px}
+.lmbtn{display:none;align-items:center;gap:6px;min-height:44px;padding:0 14px;border:1px solid #c9ced8;border-radius:12px;background:#fff;font-weight:600;font-size:15px;color:#1d1d1f}
+.lmbtn svg{width:12px;height:12px;transition:transform .2s}
+.lmbtn[aria-expanded=true] svg{transform:rotate(180deg)}
+.lmenu ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.lmenu a{display:flex;align-items:flex-start;gap:10px;height:100%;padding:12px 12px 12px 14px;border:1px solid #c9ced8;border-radius:14px;background:#fff;color:#1d1d1f;text-decoration:none;position:relative}
+.lmenu a:hover{border-color:#0055aa}
+.lmenu a[aria-current]{border:2px solid #1d1d1f;padding:11px 11px 11px 13px}
+.lnum{flex:none;width:30px;height:30px;border-radius:8px;background:#e8eefb;color:#004a99;display:grid;place-items:center;font-weight:700;font-size:15px}
+.lmenu a[aria-current] .lnum{background:#1d1d1f;color:#fff}
+.lmenu a.ldone .lnum{background:#e3f3e6;color:#0f4d20}
+.ltx{flex:1;display:flex;flex-direction:column;line-height:1.25}
+.ltx small{font-size:13px;font-weight:600;color:#48484a}
+.ltx b{font-size:15.5px;font-weight:600;margin-top:2px}
+.lst{position:absolute;top:10px;right:10px;font-size:13px;font-weight:700;color:#0f4d20}
+.lmenu a[aria-current] .lst{color:#1d1d1f}
+.lmenu a .lst:not(:empty)+*{display:none}
+.ltx{padding-right:4px}
+.lmenu a:has(.lst:not(:empty)) .ltx{padding-right:64px}
+.lfoot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;margin-top:10px;font-size:15px;color:#48484a}
+.lprac{color:#004a99;font-weight:600;min-height:44px;display:inline-flex;align-items:center;text-underline-offset:3px}
+@media(max-width:820px){.lmenu ol{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){
+ .lmbtn{display:inline-flex}
+ .lmenu{display:none}
+ .lmenu.open{display:block}
+ .lmenu ol{grid-template-columns:1fr;gap:8px}
+ .lmenu a{align-items:center;padding:10px 12px}
+ .lmenu a[aria-current]{padding:9px 11px}
+ .lst{position:static;flex:none}
+ .lmenu a:has(.lst:not(:empty)) .ltx{padding-right:0}
+}
+.nextl{margin:22px 0 0;display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
 .body p code,.body li code{white-space:normal}
-.nextbtn{display:inline-flex;align-items:center;background:#0055aa;color:#fff;text-decoration:none;padding:10px 24px;min-height:48px;border-radius:14px;font-weight:600;font-size:17px;line-height:1.3;text-align:center}
+.nextbtn,.pracbtn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;padding:10px 24px;min-height:48px;border-radius:14px;font-weight:600;font-size:17px;line-height:1.3;text-align:center}
+.nextbtn{background:#0055aa;color:#fff}
 .nextbtn:hover{background:#004a99}
+.pracbtn{background:#fff;color:#004a99;border:2px solid #0055aa}
+.pracbtn:hover{background:#eef4fd}
+.setup{background:#fff;border-bottom:1px solid #d2d2d7}
+.setup h2{font-size:clamp(26px,3.2vw,34px)}
+.sl{list-style:none;padding:0;margin:16px 0 8px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:32px}
+.sl label{display:flex;gap:12px;align-items:flex-start;border-bottom:1px solid #d2d2d7;padding:14px 0;cursor:pointer;font-size:17px}
+.sl input{width:22px;height:22px;flex:none;margin-top:2px;accent-color:#0055aa}
+.setupdone{display:none;margin:10px 0 0;font-weight:600;color:#0f4d20}
+.setup.all .setupdone{display:block}
+@media(max-width:700px){.sl{grid-template-columns:1fr}}
 </style>
 <script>
 {
@@ -844,7 +909,7 @@ const render=()=>{
  const pc=Math.round(n/6*100);
  document.querySelectorAll(".st2").forEach((e,i)=>e.textContent=st.steps[i]?" (done)":"");
  const k=nextIdx();
- {const mt=document.getElementById("mtxt");mt.innerHTML="";const sm=document.createElement("small"),bb=document.createElement("b");sm.textContent=k<0?"All 6 steps done":`Next: Step ${k+1} of 6`;bb.textContent=k<0?"Take the quiz":S[k].t;mt.append(sm,bb)}
+ {const mt=document.getElementById("mtxt");mt.innerHTML="";const sm=document.createElement("small"),bb=document.createElement("b");sm.textContent=k<0?"All 6 steps done":`Lesson 1, step ${k+1} of 6`;bb.textContent=k<0?"Take the quiz":S[k].t;mt.append(sm,bb)}
  document.getElementById("mfill").style.width=pc+"%";
  const mg=document.getElementById("mgo");mg.textContent=k<0?"Go to the quiz":`Go to step ${k+1}`;
  document.getElementById("nextup").innerHTML=k<0?"<b>All steps done.</b> Next up: the quiz.":`<b>Next up:</b> Step ${k+1}. ${S[k].t}`;
@@ -857,7 +922,7 @@ const render=()=>{
  document.getElementById("fintitle").textContent=all?"You built your first app.":"What done looks like";
  document.getElementById("fintext").textContent=all?"Save a screenshot for your portfolio. In Lesson 2, you'll turn your Figma design into code and start saving real data.":"Your app opens at its localhost address, shows sample items, and has at least two screens. Mark all six steps as done and answer the quiz to finish the lesson.";
  if(all&&!wasDone){confetti();toast("Lesson 1 complete")}
- wasDone=all;
+ wasDone=all;window.updLessons&&window.updLessons();
 };
 
 document.body.addEventListener("click",e=>{
@@ -927,6 +992,20 @@ wasDone=st.steps.filter(Boolean).length===6&&Object.keys(st.quiz).length===3;
 render();
 {const k=nextIdx();openStep(k<0?0:k,true)}
 if(/^#step\d$/.test(location.hash))openStep(+location.hash.slice(5)-1,true);
+}
+</script>
+<script>
+{
+const isDone=n=>{try{const s=JSON.parse(localStorage.getItem("vibe-course-w"+n)||"{}");return (s.steps||[]).filter(Boolean).length===6&&Object.keys(s.quiz||{}).length===3}catch(e){return false}};
+const up=()=>{let d=0;document.querySelectorAll(".lmenu a[data-l]").forEach(a=>{const n=+a.dataset.l,ok=isDone(n);if(ok)d++;a.classList.toggle("ldone",ok);const cur=a.hasAttribute("aria-current");a.querySelector(".lst").textContent=ok?"✓ Done":cur?"You're here":"";a.setAttribute("aria-label",`Lesson ${n}: ${a.querySelector(".ltx b").textContent}${ok?", done":""}${cur?", current lesson":""}`)});const c=document.getElementById("cprog");if(c)c.textContent=`${d} of 4 lessons done`};
+window.updLessons=up;up();
+const b=document.getElementById("lmbtn"),m=document.getElementById("lmenu");
+if(b)b.addEventListener("click",()=>{const o=b.getAttribute("aria-expanded")!=="true";b.setAttribute("aria-expanded",o);m.classList.toggle("open",o)});
+const sl=document.getElementById("setuplist");
+if(sl){const K="vibe-course-setup";let v=[];try{v=JSON.parse(localStorage.getItem(K)||"[]")}catch(e){}
+ const sec=document.getElementById("setup");const box=[...sl.querySelectorAll("input")];
+ const paint=()=>sec.classList.toggle("all",box.every(x=>x.checked));
+ box.forEach((x,i)=>{x.checked=!!v[i];x.addEventListener("change",()=>{v[i]=x.checked;try{localStorage.setItem(K,JSON.stringify(v))}catch(e){}paint()})});paint()}
 }
 </script>
 </body>
