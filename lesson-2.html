@@ -63,7 +63,19 @@ button{font:inherit;cursor:pointer}
      <p class="ctag">Build and launch a real web app with Claude, in 4 lessons.</p>
      <nav class="lmenu" id="lmenu" aria-label="Course lessons"><ol><li><a href="index.html" data-l="1"><span class="lnum" aria-hidden="true">1</span><span class="ltx"><small>Lesson 1</small><b>Build your first app</b></span><span class="lst"></span></a></li><li><a href="lesson-2.html" data-l="2" aria-current="page"><span class="lnum" aria-hidden="true">2</span><span class="ltx"><small>Lesson 2</small><b>Turn your design into code</b></span><span class="lst"></span></a></li><li><a href="lesson-3.html" data-l="3"><span class="lnum" aria-hidden="true">3</span><span class="ltx"><small>Lesson 3</small><b>Add logins and polish your app</b></span><span class="lst"></span></a></li><li><a href="lesson-4.html" data-l="4"><span class="lnum" aria-hidden="true">4</span><span class="ltx"><small>Lesson 4</small><b>Put your app on the internet</b></span><span class="lst"></span></a></li></ol><div class="lfoot"><span id="cprog">0 of 4 lessons done</span><a class="lprac" href="practice/">Practice app: quick quizzes with XP</a></div></nav>
     </div>
-    <div class="toprow">
+    <div class="toprow"><svg class="hart" viewBox="0 0 440 320" aria-hidden="true">
+ <circle cx="290" cy="166" r="138" fill="#ffffff" opacity=".07"/><circle cx="360" cy="70" r="46" fill="#ffffff" opacity=".06"/>
+ <g transform="translate(18 34)"><circle cx="22" cy="22" r="22" fill="#f2b300"/><circle cx="22" cy="17" r="7" fill="#043d2a"/><path d="M10 34c3-7 7-9 12-9s9 2 12 9" fill="#043d2a"/>
+  <rect x="54" y="0" width="300" height="50" rx="16" fill="#fff"/><path d="M54 30l-10 12 18-4z" fill="#fff"/>
+  <text x="74" y="31" font-size="17" font-weight="600" fill="#1d1d1f" font-family="Atkinson Hyperlegible Next,-apple-system,sans-serif">Save my books in Supabase.</text></g>
+ <path d="M200 104c0 30 20 40 40 48" stroke="#fff" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round" fill="none"/>
+ <path d="M236 142l12 12-16 4" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+ <g transform="translate(150 162)"><rect width="270" height="146" rx="18" fill="#fff"/><rect width="270" height="34" rx="18" fill="#eef2fa"/><rect y="20" width="270" height="14" fill="#eef2fa"/>
+  <circle cx="20" cy="17" r="5" fill="#075a3f"/><circle cx="36" cy="17" r="5" fill="#f2b300"/><circle cx="52" cy="17" r="5" fill="#c9ced8"/>
+  <rect x="18" y="50" width="72" height="80" rx="10" fill="#075a3f"/><rect x="99" y="50" width="72" height="80" rx="10" fill="#f2b300"/><rect x="180" y="50" width="72" height="80" rx="10" fill="#043d2a" opacity=".85"/>
+  <rect x="28" y="110" width="40" height="8" rx="4" fill="#fff" opacity=".85"/><rect x="109" y="110" width="40" height="8" rx="4" fill="#1d1d1f" opacity=".6"/><rect x="190" y="110" width="40" height="8" rx="4" fill="#fff" opacity=".85"/></g>
+ <path d="M404 118l5 13 13 5-13 5-5 13-5-13-13-5 13-5z" fill="#f2b300"/><path d="M128 266l3 8 8 3-8 3-3 8-3-8-8-3 8-3z" fill="#fff" opacity=".8"/>
+</svg>
    <div>
     <h1 id="top-title" tabindex="-1"><span class="eyebrow">Lesson 2 of 4<span class="sr">:</span></span> Turn your design into code</h1>
     <p class="lede">Your app gets your own design, live information from another website, and a real database, so nothing disappears when you refresh. Plan on about 3 hours, plus practice.</p>
@@ -724,6 +736,27 @@ kbd{font:600 .85em/1 'Atkinson Hyperlegible Next',-apple-system,sans-serif;color
 .setupdone{display:none;margin:10px 0 0;font-weight:600;color:#0f4d20}
 .setup.all .setupdone{display:block}
 @media(max-width:700px){.sl{grid-template-columns:1fr}}
+</style>
+<style>
+/* vibrant hero: lesson colour field, white text (AAA), gold accents */
+.top{background:#075a3f;color:#fff;position:relative;overflow:hidden}
+.top::after{content:"";position:absolute;right:-120px;bottom:-160px;width:420px;height:420px;border-radius:50%;background:#fff;opacity:.05;pointer-events:none}
+.top .wrap{position:relative;z-index:1}
+.top :focus-visible{outline-color:#fff}
+.cname,.top h1,.lede,.ctag,.top .meter,.savenote,.routehd,.routehd b,.lfoot,.stop{color:#fff}
+.top h1 .eyebrow{color:#ffd75e;font-weight:700;font-size:20px}
+.lprac{color:#fff;text-decoration:underline}
+.lmenu a[aria-current]{border:3px solid #ffd75e;padding:10px 10px 10px 12px}
+.lmbtn{border-color:#fff}
+.route::before{background:rgba(255,255,255,.35)}
+.dot{border-color:#fff}
+.stop.done .dot{background:#ffd75e;border-color:#ffd75e;color:#1d1d1f}
+.top .toprow{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);column-gap:48px;align-items:center}
+.top .toprow>div:not(.meter){grid-column:1;grid-row:1}
+.top .toprow>.meter{grid-column:1;grid-row:2}
+.hart{grid-column:2;grid-row:1/span 2;width:100%;height:auto;max-width:460px;justify-self:end}
+@media(max-width:900px){.top .toprow{display:flex;flex-direction:column;align-items:flex-start}.hart{display:none}}
+@media(max-width:600px){.lmenu a[aria-current]{padding:7px 9px}}
 </style>
 <script>
 {
